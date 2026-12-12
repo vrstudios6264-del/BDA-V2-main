@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/theme.css" />
 
   <!-- Confetti Script -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 
 <body>
@@ -39,7 +39,7 @@
 
 const container = document.querySelector(".floating-icons");
 const iconSet = ["☀️"];
-const count = 80;
+const count = 20;
 
 // Responsive icon sizing
 const width = window.innerWidth;
@@ -71,12 +71,14 @@ for (let i = 0; i < count; i++) {
       CONFETTI + GO TO MESSAGE PAGE (inside iframe)
 ------------------------------------------------------*/
 function openMessage() {
-  confetti({
-    particleCount: 300,
-    spread: 100,
-    origin: { y: 0.6 },
-    colors: ["#F79E1B", "#E85A19", "#C92A1D", "#FBE7C6"]
-  });
+  if (typeof confetti === 'function') {
+    confetti({
+      particleCount: 100,
+      spread: 100,
+      origin: { y: 0.6 },
+      colors: ["#F79E1B", "#E85A19", "#C92A1D", "#FBE7C6"]
+    });
+  }
 
   setTimeout(() => {
     try {

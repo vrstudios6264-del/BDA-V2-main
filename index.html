@@ -23,7 +23,7 @@
   <script>
     const container = document.querySelector('.floating-icons');
     const icons = ['☀️'];
-    const count = 60;
+    const count = 22;
 
     const isMobile = window.innerWidth <= 600;
     const minSize = isMobile ? 8 : 15;
@@ -44,10 +44,10 @@
       container.appendChild(span);
     }
 
-    // Redirect to master.html after 4 seconds
+    // Move on after the short intro
     setTimeout(() => {
       window.location.href = "master.html";
-    }, 4000);
+    }, 1200);
   </script>
 
   <footer>

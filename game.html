@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/game.css" />
   <link rel="stylesheet" href="css/theme.css" />
 
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 
 <body>
@@ -56,8 +56,9 @@ let flippedCards = [];
 let matchedCount = 0;
 
 function fireConfetti() {
+  if (typeof confetti !== 'function') return;
   confetti({
-    particleCount: 400,
+    particleCount: 120,
     spread: 80,
     origin: { y: 0.6 },
     colors: ['#E85A19', '#F79E1B', '#F79E1B', '#E85A19']
@@ -133,7 +134,7 @@ createGameBoard();
 window.onload = function () {
   const container = document.querySelector('.floating-icons');
   const icons = ['☀️'];
-  const count = 80;
+  const count = 20;
 
   const width = window.innerWidth;
   let minSize, maxSize;
