@@ -46,11 +46,11 @@
   <!-- Message box -->
   <div class="message-box" onclick="revealMessage()">
     <div class="envelope">
-      <span class="heart">❤️</span>
+      <span class="heart">🎂</span>
       <p class="tap-text">Tap to open your first message</p>
     </div>
     <p class="remaining-text">4 messages remaining</p>
-    <button class="continue-button" id="continue-button" type="button" hidden>Continue <span aria-hidden="true">&#8594;</span></button>
+    <button class="continue-button" id="continue-button" type="button" hidden>Next <span aria-hidden="true">&#8594;</span></button>
   </div>
 
 
@@ -131,7 +131,10 @@
 
         currentIndex++;
       } else {
-        tapText.textContent = "Use Continue when you're ready"
+        tapText.textContent = "All messages opened! Use Next when you're ready.";
+      }
+    }
+
     continueButton.addEventListener('click', (event) => {
       event.stopPropagation();
       try {
