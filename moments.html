@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five Moods. One Idiot. Infinite Memories.</title>
+
+  <link rel="stylesheet" href="css/moments.css?v=8" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="floating-icons"></div>
+  <div class="bunting"></div>
+
+  <div class="content">
+    <h1 class="title"><span>Five moods. One idiot.</span><span>Infinite memories.</span></h1>
+    <p class="subtitle"><em>Different versions of me, but every single one comes with a little madness, a lot of affection, and countless reasons to smile.</em></p>
+
+    <div class="card-stack">
+      <div class="card"><img src="assets/images/img1.jpeg" alt="Craziest friendship photo" /><span class="photo-label">CRAZIEST <span aria-hidden="true">&#x1F92A;</span></span></div>
+      <div class="card"><img src="assets/images/img2.jpeg" alt="Sweetest friendship photo" /><span class="photo-label">SWEETEST <span aria-hidden="true">&#x1F979;</span></span></div>
+      <div class="card"><img src="assets/images/img3.jpeg" alt="Handsome friendship photo" /><span class="photo-label">HANDSOME <span aria-hidden="true">&#x1F60E;</span></span></div>
+      <div class="card"><img src="assets/images/img4.jpeg" alt="Drama King friendship photo" /><span class="photo-label">DRAMA KING <span aria-hidden="true">&#x1F602;</span></span></div>
+      <div class="card"><img src="assets/images/img5.jpeg" alt="Your Favourite Idiot friendship photo" /><span class="photo-label">YOUR FAVOURITE IDIOT <span aria-hidden="true">&#x2764;&#xFE0F;</span></span></div>
+    </div>
+
+    <section class="closing-note" aria-label="One last thing">
+      <p>And guess what?</p>
+      <h2>You're stuck with me. <span aria-hidden="true">&#x1FAF6;</span></h2>
+    </section>
+
+    <button class="message-btn hidden" type="button">&#x1F48C; Play game</button>
+  </div>
+
+  <script>
+    const iconContainer = document.querySelector('.floating-icons');
+    const floatIcon = '\u2600\uFE0F';
+    const iconCount = 32;
+    const isMobile = window.innerWidth <= 600;
+    const minSize = isMobile ? 8 : 15;
+    const maxSize = isMobile ? 13 : 26;
+
+    for (let i = 0; i < iconCount; i++) {
+      const span = document.createElement('span');
+      span.classList.add('float-icon');
+      span.textContent = floatIcon;
+      span.style.top = `${Math.random() * 100}vh`;
+      span.style.left = `${Math.random() * 100}vw`;
+      span.style.animationDelay = `${Math.random() * 5}s`;
+      span.style.fontSize = `${Math.random() * (maxSize - minSize) + minSize}px`;
+      iconContainer.appendChild(span);
+    }
+
+    const stack = document.querySelector('.card-stack');
+    const cards = Array.from(stack.querySelectorAll('.card'));
+    let currentIndex = 0;
+    let autoSwipeTimer;
+    let choicePopupTimer = null;
+    let popupOpen = false;
+
+    function updateStack() {
+      cards.forEach((card, index) => {
+        const offset = index - currentIndex;
+        card.style.zIndex = cards.length - Math.abs(offset);
+        card.style.transform = `translateX(${offset * 20}px) scale(${1 - Math.abs(offset) * 0.05})`;
+        card.style.opacity = Math.abs(offset) > 2 ? 0 : 1;
+      });
+    }
+
+    function scheduleChoicePopup() {
+      window.clearTimeout(choicePopupTimer);
+      choicePopupTimer = window.setTimeout(showChoicePopup, 2000);
+    }
+
+    function showChoicePopup() {
+      if (popupOpen) return;
+      choicePopupTimer = null;
+      popupOpen = true;
+      const popup = document.createElement('div');
+      popup.className = 'popup';
+      popup.innerHTML = `
+        <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+          <h2 id="popup-title">One more look or move on?</h2>
+          <button id="repeat-btn" type="button">&#x1F501; Retry</button>
+          <button id="play-btn" type="button">&#x1F3AE; Next</button>
+        </div>
+      `;
+      document.body.appendChild(popup);
+
+      document.getElementById('repeat-btn').addEventListener('click', () => {
+        popup.remove();
+        popupOpen = false;
+        window.clearTimeout(choicePopupTimer);
+        choicePopupTimer = null;
+        currentIndex = 0;
+        updateStack();
+        autoSwipeTimer = window.setInterval(autoSwipe, 2500);
+      });
+
+      document.getElementById('play-btn').addEventListener('click', () => {
+        try {
+          const frame = window.parent.document.getElementById('contentFrame');
+          if (frame) {
+            frame.src = 'game.html';
+            return;
+          }
+        } catch (error) {}
+        window.location.href = 'game.html';
+      });
+    }
+
+    function autoSwipe() {
+      if (currentIndex < cards.length - 1) {
+        currentIndex++;
+        updateStack();
+        if (currentIndex === cards.length - 1) {
+          window.clearInterval(autoSwipeTimer);
+          scheduleChoicePopup();
+        }
+        return;
+      }
+
+      window.clearInterval(autoSwipeTimer);
+      scheduleChoicePopup();
+    }
+
+    function enableSwipeEvents() {
+      let startX = null;
+      let currentX = null;
+      let isDragging = false;
+
+      const start = (x) => {
+        isDragging = true;
+        startX = x;
+        currentX = x;
+        window.clearInterval(autoSwipeTimer);
+        if (choicePopupTimer !== null) {
+          window.clearTimeout(choicePopupTimer);
+          choicePopupTimer = null;
+        }
+      };
+
+      const move = (x) => {
+        if (!isDragging) return;
+        currentX = x;
+        const topCard = cards[currentIndex];
+        if (!topCard) return;
+        const dx = currentX - startX;
+        topCard.style.transition = 'none';
+        topCard.style.transform = `translateX(${dx}px) rotate(${dx / 10}deg)`;
+      };
+
+      const end = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const dx = currentX - startX;
+        const topCard = cards[currentIndex];
+        if (!topCard) return;
+        topCard.style.transition = 'transform 0.3s ease';
+
+        if (dx < -80 && currentIndex < cards.length - 1) {
+          currentIndex++;
+          updateStack();
+          if (currentIndex === cards.length - 1) scheduleChoicePopup();
+        } else if (dx > 80 && currentIndex > 0) {
+          currentIndex--;
+          updateStack();
+        } else {
+          topCard.style.transform = 'translateX(0) rotate(0)';
+          if (currentIndex === cards.length - 1) scheduleChoicePopup();
+        }
+      };
+
+      stack.addEventListener('mousedown', (event) => start(event.clientX));
+      stack.addEventListener('mousemove', (event) => move(event.clientX));
+      stack.addEventListener('mouseup', end);
+      stack.addEventListener('mouseleave', end);
+      stack.addEventListener('touchstart', (event) => start(event.touches[0].clientX), { passive: true });
+      stack.addEventListener('touchmove', (event) => move(event.touches[0].clientX), { passive: true });
+      stack.addEventListener('touchend', (event) => { currentX = event.changedTouches[0].clientX; end(); }, { passive: true });
+    }
+
+    updateStack();
+    autoSwipeTimer = window.setInterval(autoSwipe, 2500);
+    enableSwipeEvents();
+  </script>
+
+  <footer><p>&#169; 2026 | Built by Onfri</p></footer>
+</body>
+</html>

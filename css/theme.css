@@ -1,0 +1,57 @@
+/* Shared warm celebration palette */
+:root {
+  --golden-orange: #F79E1B;
+  --sunset-orange: #E85A19;
+  --deep-red-orange: #C92A1D;
+  --warm-cream: #FBE7C6;
+  --sun-glow: rgba(247, 158, 27, 0.28);
+}
+
+body {
+  color: var(--deep-red-orange) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(247, 158, 27, 0.28), transparent 38%),
+    linear-gradient(145deg, var(--warm-cream), #FBE7C6 62%, #FBE7C6) !important;
+}
+
+h1, h2, h3, .title, .title1, .main-title, .game-title,
+.birthday-line1, .birthday-line2, .cake-back-title {
+  background-image: linear-gradient(100deg, var(--golden-orange), var(--sunset-orange), var(--deep-red-orange)) !important;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle, .subtitle1, .game-subtitle, .birthday-subtext, footer,
+.magic-link, .name, .click-text, .arrow {
+  color: var(--deep-red-orange) !important;
+}
+
+.message-box, .card, .card-tile, .envelope-box, .icon-circle {
+  background-color: var(--warm-cream) !important;
+  border: 1px solid rgba(201, 42, 29, 0.18);
+  box-shadow: 0 12px 32px var(--sun-glow), 0 4px 14px rgba(201, 42, 29, 0.12) !important;
+}
+
+button, .surprise-btn, .celebrate-btn, .continue-btn, .reset-button,
+#message-btn, .decorate-btn, #celebrate-btn, .message-btn,
+#repeat-btn, #play-btn {
+  color: var(--warm-cream) !important;
+  background: linear-gradient(120deg, var(--golden-orange), var(--sunset-orange) 60%, var(--deep-red-orange)) !important;
+  border: 1px solid rgba(201, 42, 29, 0.3) !important;
+  box-shadow: 0 8px 22px rgba(232, 90, 25, 0.28) !important;
+}
+
+button:hover, .surprise-btn:hover, .celebrate-btn:hover {
+  filter: brightness(1.08) saturate(1.05);
+}
+
+.corner-icon, .heart, .envelope-icon, .float-icon {
+  color: var(--sunset-orange);
+  filter: drop-shadow(0 2px 7px var(--sun-glow));
+}
+
+.card-tile.flipped, .card-tile.matched {
+  color: var(--deep-red-orange) !important;
+  background: var(--warm-cream) !important;
+}

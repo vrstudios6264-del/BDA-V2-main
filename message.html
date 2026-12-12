@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Letter</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/message.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+
+<body>
+
+  <!-- Floating icon background -->
+  <div class="floating-icons"></div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1 class="main-title">A Special Letter</h1>
+    <p class="subtitle">Just for you, on your special day <span class="arrow">▾</span></p>
+
+    <div class="message-box">
+      <div class="corner-icon top-right">❤️</div>
+
+      <div class="scroll-area" id="scroll-area">
+        <div class="typed-text" id="typed-text"></div>
+      </div>
+
+      <div class="corner-icon bottom-left">❤️</div>
+
+      <div class="button-row">
+        <button class="continue-btn" id="continueBtn" onclick="goNext()">⏭️ Next</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ------------------------------------------------------
+   LETTER CONTENT
+-------------------------------------------------------*/
+const message = `Hey Sunshine! ☀️❤️,
+
+I just want to wish you endless happiness, lots of laughter, and all the beautiful things you deserve in life.
+I hope life gives you countless reasons to smile, beautiful memories to cherish, and people who make you feel as special as you are.
+
+May this new chapter of your life bring you exciting adventures, unexpected happiness, and everything your heart has been wishing for. 
+May you achieve all your dreams and always find reasons to be proud of yourself. Never let the little things take away that beautiful smile of yours. And most importantly, I hope this year treats you as wonderfully as you deserve. ❤️
+Keep shining, Sunshine. Even from miles away, you make things brighter. ❤️
+
+Sending you a big virtual hug! And remember, distance can't stop me from annoying you. You're stuck with me! 😂✨
+Happy Birthday, beautiful soul! 🎂✨
+
+Sending you the blessing of infinity joy, love, laughter you in the coming years and a little reminder to stop giving late replies to my messages. 😜,
+With Endless Gratitude and love
+
+Once again Happiest birthday Baveeee💕
+`;
+
+const typedText = document.getElementById("typed-text");
+const scrollArea = document.getElementById("scroll-area");
+
+let index = 0;
+
+function typeMessage() {
+  if (index < message.length) {
+    typedText.textContent += message.charAt(index);
+    index++;
+
+    scrollArea.scrollTop = scrollArea.scrollHeight;
+    setTimeout(typeMessage, 35); // smooth typing
+  } else {
+    document.getElementById("continueBtn").style.display = "inline-block";
+  }
+}
+
+window.onload = () => {
+  typeMessage();
+  generateFloatingIcons();
+};
+
+
+/* ------------------------------------------------------
+   GO TO OPEN-WHEN PAGE
+-------------------------------------------------------*/
+function goNext() {
+  try {
+    const frame = window.parent.document.getElementById("contentFrame");
+    if (frame) {
+      frame.src = "www4.html";
+      return;
+    }
+  } catch (e) {}
+
+  // fallback if opened directly
+  window.location.href = "www4.html";
+}
+
+
+/* ------------------------------------------------------
+   FLOATING ICON GENERATOR
+-------------------------------------------------------*/
+function generateFloatingIcons() {
+  const container = document.querySelector(".floating-icons");
+  const count = 90;
+
+  const width = window.innerWidth;
+  let minSize, maxSize;
+
+  if (width <= 480) { minSize = 6; maxSize = 12; }
+  else if (width <= 768) { minSize = 10; maxSize = 18; }
+  else { minSize = 15; maxSize = 32; }
+
+  for (let i = 0; i < count; i++) {
+    const span = document.createElement("span");
+    span.classList.add("float-icon");
+    span.textContent = "☀️";
+
+    span.style.top = `${Math.random() * 100}vh`;
+    span.style.left = `${Math.random() * 100}vw`;
+
+    span.style.animationDuration = `${Math.random() * 6 + 6}s`;
+    span.style.animationDelay = `${Math.random() * 5}s`;
+
+    span.style.fontSize = `${Math.random() * (maxSize - minSize) + minSize}px`;
+
+    container.appendChild(span);
+  }
+}
+</script>
+
+<footer>
+  <p>© 2026 | Built by Onfri</p>
+</footer>
+
+</body>
+</html>
